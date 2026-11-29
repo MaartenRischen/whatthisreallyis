@@ -50,11 +50,19 @@ jobs:
             whatreally/ledgers/
             cor-needs/no-record-reads.md
             claude-web/project-docs/claude/decode-method.md
+            harness/check.py
+            harness/concepts.json
+            harness/baseline.json
+            whatreally/pages/
       - name: Step record check, every page
         run: |
           echo "site ${GITHUB_SHA::7}, workspace $(git -C ws rev-parse --short HEAD)"
           python3 ws/whatreally/builders/readcheck.py check-site site
           echo "step record check passed: every sentence on every page is in the baseline of 24 Nov 2026 or in its page's record"
+      - name: Sources before the angle (decode method version 27, 30 Nov 2026)
+        # A decode page whose data prints method version 27 or later needs whatreally/ledgers/<slug>/sources.md with at
+        # least four instance links and the angle given after the save. Unlike the step record above, this check is on.
+        run: python3 ws/harness/check.py sources --root ws
   deploy:
     needs: read-check
     if: github.ref == 'refs/heads/main'
