@@ -2,7 +2,7 @@
    The rules of the loop are those of whyyoufeelsobad.com's page.css, every selector scoped to .wl and the keyframes
    renamed wl-*, so nothing here reaches the rest of the page. It uses look.css names only. Loaded last, with no layer. The page column is narrow
    at every width, so the loop stays stacked: name, drawing, readout. */
-.wl{margin:18px 0 6px;padding:0;max-width:none}
+.wl{margin:14px 0 22px;padding:0;max-width:none}
 .wl figure,.wl p,.wl dl,.wl dd{margin:0}
 .wl .dg{display:block;max-width:520px;padding-top:12px;border-top:1px solid var(--rule)}
 .wl .lc:empty{display:none}

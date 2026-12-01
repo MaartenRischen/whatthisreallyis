@@ -1,4 +1,4 @@
-/* loops.js - plays the loop at the top of a decode page (trial, 1 Dec 2026; builders/loops.py). The runner of
+/* loops.js - plays the loop at the top of the "How it happens" tab of a decode page (trial, 1 Dec 2026; builders/loops.py). The runner of
    whyyoufeelsobad.com's library.js for one loop: it plays while the loop is on screen, rests, and plays again. A click
    starts it over. Without JavaScript, and with reduced motion, the loop shows its still. */
 (function () {
@@ -42,6 +42,9 @@
   window.addEventListener("resize", ask);
   window.addEventListener("load", ask);
   document.addEventListener("visibilitychange", ask);
+  /* the loop sits in a tab that starts hidden; a click on a tab or a link to it shows it without a scroll */
+  document.addEventListener("click", function () { setTimeout(ask, 60); });
+  window.addEventListener("hashchange", ask);
   d.addEventListener("click", function () { on = true; play(); });
   ask();
 })();
