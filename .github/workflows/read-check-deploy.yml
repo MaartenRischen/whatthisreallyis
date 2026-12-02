@@ -85,9 +85,19 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             whatreally/builders/corstats.py
-      # Every count of Cor on every page (graded findings, works, findings per system) is set from the Cor site's
-      # snapshot, https://cor.demismatch.com/data/snapshot.json. If it cannot be fetched, the deploy stops.
+      # The one filler of marked counts (data-cor="..."), shared with cor.demismatch.com and demismatch.com (OB 6383)
+      - uses: actions/checkout@v4
+        with:
+          repository: MaartenRischen/demismatch-cor
+          path: cor
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/corcounts.py
+      # Every count of Cor on every page (graded findings, works, findings per system, every data-cor mark) is set from
+      # the Cor site's snapshot, https://cor.demismatch.com/data/snapshot.json. If it cannot be fetched, the deploy stops.
       - name: Cor's counts
+        env:
+          COR_SCRIPTS: cor/scripts
         run: python3 ws/whatreally/builders/corstats.py apply site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
