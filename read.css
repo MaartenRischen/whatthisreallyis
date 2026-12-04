@@ -153,3 +153,18 @@ details.ph-cor[open]{margin-top:8px;padding:5px 12px 10px;background:var(--card)
 /* the link under the top paragraph (decode method v34, 3 Dec 2026) */
 .ph-rest .ph-past{font:500 var(--t-meta)/1.45 var(--mono)}
 .ph-rest .ph-past a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+
+/* decode method v37 (4 Dec 2026): What the brain is after, How the brain weighs it now, In an ideal world, Realistically for you, Which system wins in How tab */
+.ph-after,.ph-weigh{margin-top:30px;padding-top:16px;border-top:2px solid var(--ink)}
+.ph-after .ph-af-p,.ph-weigh .ph-wg-p{font:400 var(--t-body)/1.52 var(--serif);margin:0 0 .85em}
+.ph-weigh .ph-wg-cb{margin:0 0 14px}
+.ph-weigh .cb-t{font:500 var(--t-body)/1.45 var(--serif);letter-spacing:0;margin:0 0 14px}
+.ph-ideal{padding-top:4px}
+.ph-ideal .id-sub{font:italic 400 var(--t-meta)/1.4 var(--serif);color:var(--dim);margin:-6px 0 14px}
+.ph-ideal .id-p{font:400 var(--t-body)/1.52 var(--serif);margin:0 0 .85em}
+.ph-ideal .id-go{font-weight:500}
+.ph-real{padding-top:30px}
+.ph-snw{font:400 var(--t-body)/1.5 var(--serif);margin:18px 0 0}
+.ph-snw a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px}
+.tab-p#how .ph-bw{padding-top:30px;margin-top:0;border-top:0}
+#know>.ph-cor2:first-child .how{margin-top:0}
